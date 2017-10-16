@@ -1,6 +1,7 @@
 AWSTools is heavily designed around API templates. Many AWS API calls take
 complex data structures consisting of hashes and arrays. Instead of doing
-a lot of hand-coding of the contents of these data structures, 
+a lot of hand-coding of the contents of these data structures, we load the
+data structures from YAML file templates.
 
 ## Template loading algorithm
 Scripts and tools call <mgr>.load_template(facility, file)
