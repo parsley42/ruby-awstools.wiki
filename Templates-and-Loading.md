@@ -1,15 +1,8 @@
-AWSTools is heavily designed around API templates. Many AWS API calls take
-complex data structures consisting of hashes and arrays. Instead of doing
-a lot of hand-coding of the contents of these data structures, we load the
-data structures from YAML file templates.
+AWSTools is heavily designed around using YAML-formatted templates which define options used in API calls. Many AWS API calls take complex data structures consisting of hashes and arrays. Instead of doing a lot of hand-coding of the contents of these data structures, we load the data structures from YAML file templates, starting with a default template included in the library, and overlaying with more specific templates up to and including a type-specific template. Thus, if a particular site is mostly concerned with creating bastion hosts, ldap servers, and apache web servers, the user would create templates with names like "ldap.yaml", "apache.yaml", and "bastion.yaml" that would define values for security groups, subnets, instance types, etc. Values for e.g. "disable_api_termination" could be inherited from site-wide values.
 
-One advantage is in flexibility to define a wide variety of arbitrary values
-in templates, so an individual user could e.g. define kms options. Drawbacks
-include the possibility that key names may change, and that the templates mostly
-tie the implementation to a specific language (ruby).
+One advantage is in flexibility to define a wide variety of arbitrary values in templates, so an individual user could e.g. define kms options, or reference a custom parameter. Drawbacks include the possibility that key names may change, and that the templates mostly tie the implementation to a specific language (ruby).
 
-Note that the content here doesn't apply to `cfn` (the CloudFormation tool),
-but only to ec2, rds, and route53. Also, route53 needs more design thought.
+Note that the content here doesn't apply to `cfn` (the CloudFormation tool), but only to ec2, rds, and route53. Also, route53 needs more design thought.
 
 ## Template loading algorithm
 Scripts and tools call <mgr>.load_template(facility, type), where "facility" is ec2, rds, or route53, and
