@@ -59,3 +59,109 @@ naming conventions in template files:
 * Names of Outputs are the same as the name of the resource they reference,
   except in special cases where a single resource generates multiple related
   outputs
+
+## Resource Processing and $$Variable Expansion
+This section details the special handling of each of the CF resource types.
+
+### AWS::CloudFormation::Stack
+
+If you specify e.g.:
+```
+Parameters:
+	Includes: [ SecurityGroups, VPC ]
+```
+... cfn will automatically pass all the outputs from the given stack(s) as
+parameters to the stack.
+
+An automatic Output will be created for the stack ID.
+
+### AWS::EC2::NetworkAclEntry
+
+If you specify:
+```
+CidrBlock: $$<SubnetName>
+```
+... where <SubnetName> is e.g. `PrivateSubnet`, cfn will replace the SubnetName
+with the CIDR encompassing those subnets.
+
+### AWS::EC2::RouteTable
+
+An automatic Output will be created for the Route Table ID.
+
+### AWS::RDS::DBInstance
+
+Automatic Outputs will be generated for the Instance Identifier, Enpoint Address,
+and TCP Port.
+
+### AWS::RDS::DBSubnetGroup
+If you specify:
+```
+SubnetIds: $$<SubnetName>
+```
+... where <SubnetName> is e.g. `PrivateSubnet`, cfn will automatically
+expand to a list of references to the subnets in all availability zones.
+
+An automatic Output will also be added for the name of the DBSubnetGroup.
+
+### AWS::IAM::Role, AWS::IAM::InstanceProfile
+
+An automatic Output will be added for the ARN.
+
+## Network Structure from the sample project
+One of the templates created by CG is the network template,
+which defines the VPC and it's associated subnets, along with network
+ACLs that put high-level restrictions on the network traffic to and
+from the instances running in those subnets.
+
+The VPC itself will reside in a single AWS region, but CG will duplicate
+subnet types across a provided list of availability zones in the region.
+
+## Subnet Types
+
+### Public Subnets
+Instances on public subnets will get Internet addresses, and can provide
+services to the Internet as allowed by the specific Security Groups
+assigned to launched instances.
+
+The most likely type of instance on a Public subnets is a webserver, but
+may potentially include other types of Internet-available service.
+
+### Private Subnets
+Instances on private subnets will not get Internet addresses, and can only
+be reached by instances within the VPC. Access to the outside world is only
+available via a NAT instance on the Management Subnet (see below).
+
+The most likely types of instances on a private subnet are database,
+LDAP, or configuration servers (puppet masters, Ansible-pull repositories).
+
+### Intranet Subnets
+Similar to Public subnets, but only reachable from provided address ranges.
+Servers here are more likely to provide, e.g., login services via ssh or rdp.
+
+### Management Subnets
+The management subnets are for hosts that are used to manage other instances.
+They can not be reached directly from the Internet, but have Internet
+addresses and can connect to the outside world and can connect to login ports
+on hosts in other subnets.
+
+The types of instances launched here would be bastion hosts, hosts for
+pushing configuration like 'Ansible', NAT instances, or possibly running e.g.
+Jenkins.
+
+## Configuration and Naming
+For this section you should refer to the provided 'sampleconfig.yaml' for
+and example configuration (which you may choose to use as-is).
+
+You will need to determine the address space to use for your network, likely
+a Class-B from somewhere in RFC 1918. You will also need to determine the
+Availability Zones available to your account in the region where you'll create
+your network; for this you can use `aws ec2 describe-availability-zones`.
+
+From the possible Availability Zones, you'll select the ones you want to use
+for your network - most likely all of them. For each Subnet Type, you'll
+specify:
+* A single CIDR encompassing all the subnets for the SubnetType
+* A list of subnet CIDRs, one for each availability zone
+
+For each subnet type, e.g. "Public", CG will create subnets corresponding
+to the availability zones, e.g. "PublicA", "PublicB", etc.
