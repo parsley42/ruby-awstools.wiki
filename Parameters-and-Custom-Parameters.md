@@ -1,3 +1,5 @@
+## How Parameters are Used
+
 One complicating factor for the problem of creating and managing ec2 instances, rds databases, and other AWS resources is that the number of possible parameters that could be specified is high. The possibility also exists that a given user may want to parameterize a value (such as "disable_api_termination") for instance types where another user will simply want to set a default value and not otherwise specify a value, or might want to use a default value if none is otherwise specified.
 
 For instance, if a user wanted to add this parameter for an `ldap` server type, `ldap.yaml` could include:
@@ -38,3 +40,7 @@ cfg = RAWSTools::CloudManager.new()
 cfg.setparam("no_api_term", false)
 cfg.ec2.create_instance("ldap1", "myEC2keyname", "ldap")
 ```
+
+## Special Parameters
+
+Certain parameters, like name, az, AZ, and others, get special treatment. See [DNS and Naming Conventions](DNS-and-Naming-Conventions)
