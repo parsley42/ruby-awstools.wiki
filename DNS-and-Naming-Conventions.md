@@ -1,6 +1,6 @@
 TODO: re-read and update content transferred from README.md
 
-#### DNS Zones, Naming, and DNS Parameters
+## DNS Zones, Naming, and DNS Parameters
 
 For simplicity, `ruby-awstools` design uses DNS-based naming conventions
 where resources are referred to by the hostname (and possibly subdomain).
@@ -33,7 +33,7 @@ When DNSDomain is `dev.foo.com`:
 * `bar` -> `bar.dev`, `bar.dev.foo.com`
 * `bar.dev` -> `bar.dev`, `bar.dev.foo.com`
 
-#### Standard Parameters and Normalization
+## Standard Parameters and Normalization
 
 The library provides a `normalize_name_parameters` function that performs
 DNS name canonicalization and checks/fixes the following standard parameters:
