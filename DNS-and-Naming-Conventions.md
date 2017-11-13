@@ -41,7 +41,7 @@ DNS name canonicalization and checks/fixes the following standard parameters:
 * cname
 * volname
 * snapname
-* az (uppercase availability zone, letter only, e.g. 'A')
+* az/AZ (availability zone, letter only, e.g. 'a' / 'A')
 * availability\_zone (library created parameter = lowercase region + az)
 
 For `name` and `cname`, the function also creates and populates parameter
