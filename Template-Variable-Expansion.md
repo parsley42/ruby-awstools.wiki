@@ -1,3 +1,23 @@
+## CloudFormation Variable Expansion and CloudFormation Native Expansion
+
+Note that CloudFormation natively supports special expansion of values ${foo(:bar)}, where the first character after the left brace is a letter. The `ruby-awstools` library always uses a special character in that position (`&`, `@`, `=`, `%`), to differentiate library expansion variables from CloudFormation native. Further, `ruby-awstools` expansion of variables in the template should be reserved for cases where a CloudFormation native parameter isn't suitable. In cases where CloudFormation native parameters are used, the parameter value from `stackconfig.yaml` still undergoes `ruby-awstools` expansion, allowing the value to be dynamically determined during stack creation and update. (See below for `ruby-awstools` expansion syntax)
+
+For example:
+```yaml
+# cloudconfig.yaml
+# ...
+AMIAmznNAT: ami-123foobar
+# ...
+```
+```yaml
+# stackconfig.yaml
+# ...
+Parameters:
+  pNatInstanceAMI: ${&AMIAmznNAT}
+# ...
+```
+... would pull the `AMIAmznNAT` AMI ID from a globally defined value, potentially inherited from a common resources repository.
+
 ## Template String Expansion
 
 `ruby-awstools` is heavily template based, reading in YAML data structures
@@ -19,15 +39,12 @@ When expanding API templates, the following default values have special meaning:
 * **\<DELETE\>** - delete this key if no value found
 * **\<REQUIRED\>** - throw an exception if no value found
 
-TODO: clean up content below transplanted from README.md
-## Data Element Expansion
-
+## Complex Data Element Expansion
 After parsing the YAML into a data structure, `ruby-awstools` walks the
-tree and looks for right-hand-side string elements of the form `$var`/`$@param`.
+tree and looks for right-hand-side string elements of the form `$var`/`$@param`/`$%item:key`.
 This allows you to replace array elements and hash values with arbitrarily
 complex data structures from the cloud config file or generated parameter
-structures; e.g. an array of hashes. As with other vars, \[key\]([subkey])...`
-can be used to index into a structure.
+structures; e.g. an array of hashes.
 
 * $var - look up data structure in the cloud config file.
 * $@param - look up complex parameter; this must be created and set by the
