@@ -40,7 +40,3 @@ cfg = RAWSTools::CloudManager.new()
 cfg.setparam("no_api_term", false)
 cfg.ec2.create_instance("ldap1", "myEC2keyname", "ldap")
 ```
-
-## Special Parameters
-
-Certain parameters, like name, az, AZ, and others, get special treatment. See [DNS and Naming Conventions](DNS-and-Naming-Conventions).
