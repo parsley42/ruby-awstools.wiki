@@ -24,11 +24,11 @@ Parameters:
 which get processed and used in AWS method calls. This guide documents how
 values are expanded:
 
-* **${&var}** - retrieve a top-level value from cloudconfig.yaml, for site-wide values
-* **${@param(|defaultvalue)}** - use the value of a parameter, or the default value if the
-  parameter isn't set
-* **${=Template(:child):Output(|defaultvalue)}** - retrieve an output from a previously-created
-  cloudformation template, or use the default value if the lookup fails
+* **${&var}** - Retrieve a top-level value from cloudconfig.yaml, for site-wide values.
+* **${@param(|defaultvalue)}** - Use the value of a parameter, or the default value if the
+  parameter isn't set.
+* **${=Stack(:Stack...):Resource(.property)(|defaultvalue)}** - Retrieve a resource value (e.g. security group ID) from a previously-created cloudformation template, or use the default value if the lookup fails. Stacks and resources can be explored with the 'cfn' CLI tool.
+* **${~ENV_VAR|defaultvalue}** - Retrieve a value from an environment variable.
 * **${%item:key(|defaultvalue)}** - Look up the attribute <key> for <item> in the configured
   ConfigDB (AWS SimpleDB) from the cloud config. Mostly useful for retrieving
   AMI ids stored with the `sdb` tool
