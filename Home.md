@@ -1,1 +1,1 @@
-Welcome to the ruby-awstools wiki!
+See the doc/ subdirectory for ruby-awstools documentation.
