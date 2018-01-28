@@ -1,1 +1,1 @@
-See the doc/ subdirectory for ruby-awstools documentation.
+The wiki is deprecated. See the doc/ subdirectory for the most up-to-date ruby-awstools documentation.
